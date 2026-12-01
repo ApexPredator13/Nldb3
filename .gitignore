@@ -3,6 +3,10 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# local deploy target config
+/deploy.local.json
+/Deploy.ps1
+
 # google client credential
 /src/Website/google_credential.json
 
