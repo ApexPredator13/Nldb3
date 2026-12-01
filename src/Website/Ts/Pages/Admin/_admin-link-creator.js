@@ -1,4 +1,4 @@
-﻿/** 
+/** 
  * creates links for the admin backend 
  * @constructor
  */
@@ -251,6 +251,13 @@ AdminLink.prototype = {
      */
     validateSubmissions: function() {
         return `/Admin/ValidateSubmissions`;
+    },
+
+    /**
+     * /Admin/SearchIsaacVideos
+     */
+    searchIsaacVideos: function () {
+        return `/Admin/SearchIsaacVideos`;
     }
 };
 

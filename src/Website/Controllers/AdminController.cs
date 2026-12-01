@@ -1,4 +1,4 @@
-﻿using Google.Apis.YouTube.v3.Data;
+using Google.Apis.YouTube.v3.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -26,6 +26,7 @@ namespace Website.Controllers
         private readonly IIsaacIconManager _iconManager;
         private readonly IEditSubmissionRepository _editSubmissionRepository;
         private readonly IEmailService _emailService;
+        private readonly IYoutubeChannelExplorer _nlChannelExplorer;
         private readonly INpgsql _npgsql;
 
         public AdminController(
@@ -35,6 +36,7 @@ namespace Website.Controllers
             IIsaacIconManager iconManager, 
             IEditSubmissionRepository editSubmissionRepository, 
             IEmailService emailService, 
+            IYoutubeChannelExplorer channelExplorer,
             INpgsql npgsql)
         {
             _videoRepository = videoRepository;
@@ -44,6 +46,19 @@ namespace Website.Controllers
             _editSubmissionRepository = editSubmissionRepository;
             _emailService = emailService;
             _npgsql = npgsql;
+            _nlChannelExplorer = channelExplorer;
+        }
+
+        [HttpGet("search_isaac_videos")]
+        public async Task<ActionResult> SearchIsaacVideos()
+        {
+            var now = DateTimeOffset.Now;
+            var start = now - TimeSpan.FromDays(365 * 3);
+            var end = now;
+
+            var searchResult = await _nlChannelExplorer.IsaacVideos(start, end);
+
+            return Ok(searchResult);
         }
 
         [HttpPost("email_test")]

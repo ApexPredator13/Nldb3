@@ -1,4 +1,4 @@
-﻿import { Html, event, H1, Hr, P, span, t, cl } from "../../Framework/renderer";
+import { Html, event, H1, Hr, P, span, t, cl } from "../../Framework/renderer";
 import { registerPage, navigate } from "../../Framework/router";
 import { AdminLink } from "./_admin-link-creator";
 import { getFromLocalStorage } from "../../Framework/browser";
@@ -74,6 +74,13 @@ AdminOverview.prototype = {
                     t('Validate Submission Transformation Correctness'),
                     cl('u', 'hand'),
                     event('click', e => navigate(this.link.validateSubmissions(), e))
+                )
+            ),
+            P(
+                span(
+                    t('Search NL Youtube Channel'),
+                    cl('u', 'hand'),
+                    event('click', e => navigate(this.link.searchIsaacVideos(), e))
                 )
             )
         ]);

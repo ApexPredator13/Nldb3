@@ -1,4 +1,4 @@
-﻿import { registerAdminOverviewPage } from "./overview";
+import { registerAdminOverviewPage } from "./overview";
 import { registerAddVideoPage } from "./add-video";
 import { registerVideosSavedPage } from "./videos-saved";
 import { registerCreateModPage } from "./create-mod";
@@ -25,6 +25,7 @@ import { registerTransformationsOverviewPage } from "./transformations-overview"
 import { registerEditTransformationPage } from "./edit-transformation";
 import { registerDeleteTransformationItemPage } from './delete-transformation-item';
 import { registerValidateSubmissionsPage } from './validate-submissions';
+import { registerSearchIsaacVideos } from './search-isaac-videos';
 
 
 (() => {
@@ -55,5 +56,6 @@ import { registerValidateSubmissionsPage } from './validate-submissions';
     registerEditTransformationPage();
     registerDeleteTransformationItemPage();
     registerValidateSubmissionsPage();
+    registerSearchIsaacVideos();
 })();
 

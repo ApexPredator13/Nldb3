@@ -57,6 +57,8 @@ namespace Website
             services.AddTransient<IBarGraphCreator, BarGraphCreator>();
             services.AddTransient<IDiscussionTopicsRepository, DiscussionTopicsRepository>();
 
+            services.AddSingleton<IYoutubeChannelExplorer, NLChannelExplorer>();
+
             // necessary to receive youtube push notifications
             services.Configure<KestrelServerOptions>(options =>
             {
